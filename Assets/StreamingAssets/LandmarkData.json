@@ -1,0 +1,28 @@
+{
+"landmarks": [
+{
+"name": "A",
+"latitude": 48.8584,
+"longitude": 2.2945,
+"modelIndex": 0
+},
+{
+"name": "B",
+"latitude": 40.6892,
+"longitude": -74.0445,
+"modelIndex": 1
+},
+{
+"name": "C",
+"latitude": 35.3606,
+"longitude": 138.7274,
+"modelIndex": 0
+},
+{
+"name": "D",
+"latitude": -33.8568,
+"longitude": 151.2153,
+"modelIndex": 1
+}
+]
+}
