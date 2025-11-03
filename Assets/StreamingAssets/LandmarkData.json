@@ -1,28 +1,28 @@
 {
 "landmarks": [
 {
-"name": "A",
+"name": "Port",
 "latitude": 48.8584,
 "longitude": 2.2945,
 "modelIndex": 0
 },
 {
-"name": "B",
-"latitude": 40.6892,
-"longitude": -74.0445,
+"name": "Temple",
+"latitude": 28.6892,
+"longitude": -60.000,
 "modelIndex": 1
 },
 {
-"name": "C",
+"name": "Gold",
 "latitude": 35.3606,
 "longitude": 138.7274,
-"modelIndex": 0
+"modelIndex": 2
 },
 {
-"name": "D",
+"name": "Windmill",
 "latitude": -33.8568,
 "longitude": 151.2153,
-"modelIndex": 1
+"modelIndex": 3
 }
 ]
 }

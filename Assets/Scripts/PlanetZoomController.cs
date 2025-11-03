@@ -63,6 +63,9 @@ public class PlanetZoomController : MonoBehaviour
     [Tooltip("The point the camera looks at from orbit.")]
     [SerializeField] private Vector3 orbitalLookAt = Vector3.zero;
 
+    [Tooltip("Applies a local rotation offset to the camera (e.g., (0, 15, 0) to look 15 degrees to the right).")]
+    [SerializeField] private Vector3 cameraRotationOffset = Vector3.zero;
+
     // --- Private State ---
     private List<Landmark> loadedLandmarks = new List<Landmark>();
     private float totalTourDuration; 
@@ -377,13 +380,21 @@ public class PlanetZoomController : MonoBehaviour
     /// </summary>
     private void ApplyCameraTransform(float normalizedTime)
     {
+        // This method now uses the logic you provided, and also
+        // includes the cameraRotationOffset feature.
+
+        // NOTE: This implementation assumes the presence of variables
+        // like 'totalTourDuration', 'initialZoomDuration', 'tourWaitDuration',
+        // 'tourSegmentDuration', 'loadedLandmarks', and an 'animationSegments'
+        // list with 'posA/posB/rotA/rotB' fields.
+
         if (animationSegments.Count == 0) return;
 
         // --- 1. Find which segment and T-value we are in ---
-        float totalTime = normalizedTime * totalTourDuration; 
+        float totalTime = normalizedTime * totalTourDuration;
         float firstSegmentTotalTime = initialZoomDuration + tourWaitDuration;
         float subsequentSegmentTotalTime = tourSegmentDuration + tourWaitDuration;
-        
+
         int segmentIndex = 0;
         float timeIntoSegment = 0;
         float currentSegmentTravelDuration = 0;
@@ -401,21 +412,21 @@ public class PlanetZoomController : MonoBehaviour
             float timeAfterFirst = totalTime - firstSegmentTotalTime;
             int subsequentSegmentIndex = Mathf.FloorToInt(timeAfterFirst / subsequentSegmentTotalTime);
             segmentIndex = Mathf.Min(1 + subsequentSegmentIndex, animationSegments.Count - 1);
-            
+
             float segmentStartTime = firstSegmentTotalTime + (subsequentSegmentIndex * subsequentSegmentTotalTime);
             timeIntoSegment = totalTime - segmentStartTime;
             currentSegmentTravelDuration = tourSegmentDuration;
         }
 
         var segment = animationSegments[segmentIndex];
-        
+
         // --- 2. Apply Transform ---
         if (timeIntoSegment <= currentSegmentTravelDuration && currentSegmentTravelDuration > 0)
         {
             // --- We are TRAVELING ---
             HideLandmarkInfo(); // Hide info while moving
 
-            float localT = timeIntoSegment / currentSegmentTravelDuration; 
+            float localT = timeIntoSegment / currentSegmentTravelDuration;
             float smoothT = Mathf.SmoothStep(0.0f, 1.0f, localT);
 
             // *** ANTI-CLIPPING FIX ***
@@ -429,21 +440,29 @@ public class PlanetZoomController : MonoBehaviour
 
             Vector3 currentDir = Vector3.Slerp(dirA, dirB, smoothT);
             float currentDist = Mathf.Lerp(distA, distB, smoothT);
-            
+
             mainCamera.transform.position = center + currentDir * currentDist;
-            mainCamera.transform.rotation = Quaternion.Slerp(segment.rotA, segment.rotB, smoothT);
+
+            // --- Apply Rotation with Offset ---
+            Quaternion orbitalLookAt = Quaternion.Slerp(segment.rotA, segment.rotB, smoothT);
+            Quaternion offsetRotation = Quaternion.Euler(cameraRotationOffset);
+            mainCamera.transform.rotation = orbitalLookAt * offsetRotation;
         }
         else
         {
             // --- We are WAITING ---
             // Show info for the landmark we just arrived at
-            ShowLandmarkInfo(loadedLandmarks[segmentIndex]); 
+            ShowLandmarkInfo(loadedLandmarks[segmentIndex]);
 
             mainCamera.transform.position = segment.posB;
-            mainCamera.transform.rotation = segment.rotB;
+
+            // --- Apply Rotation with Offset ---
+            Quaternion orbitalLookAt = segment.rotB;
+            Quaternion offsetRotation = Quaternion.Euler(cameraRotationOffset);
+            mainCamera.transform.rotation = orbitalLookAt * offsetRotation;
         }
     }
-
+    
     // --- PUBLIC METHODS FOR UI & VOICE ---
 
     public void StartTour()
