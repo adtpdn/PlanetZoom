@@ -1,0 +1,76 @@
+{
+  "locations": [
+    {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "locationType": "Capital",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "sceneName": "Washington_Terrain"
+    },
+    {
+      "name": "London",
+      "country": "United Kingdom",
+      "locationType": "Capital",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "sceneName": "London_Terrain"
+    },
+    {
+      "name": "Paris",
+      "country": "France",
+      "locationType": "Capital",
+      "latitude": 48.8566,
+      "longitude": 2.3522,
+      "sceneName": "Paris_Terrain"
+    },
+    {
+      "name": "Tokyo",
+      "country": "Japan",
+      "locationType": "Capital",
+      "latitude": 35.6895,
+      "longitude": 139.6917,
+      "sceneName": "Tokyo_Terrain"
+    },
+    {
+      "name": "New York City",
+      "country": "United States",
+      "locationType": "City",
+      "latitude": 40.7128,
+      "longitude": -74.0060,
+      "sceneName": "NewYork_Terrain"
+    },
+    {
+      "name": "Mount Everest",
+      "country": "Nepal / China",
+      "locationType": "Natural Wonder",
+      "latitude": 27.9881,
+      "longitude": 86.9250,
+      "sceneName": "Everest_Terrain"
+    },
+    {
+      "name": "Cairo",
+      "country": "Egypt",
+      "locationType": "Capital",
+      "latitude": 30.0444,
+      "longitude": 31.2357,
+      "sceneName": "Cairo_Terrain"
+    },
+    {
+      "name": "Brasília",
+      "country": "Brazil",
+      "locationType": "Capital",
+      "latitude": -15.8267,
+      "longitude": -47.9218,
+      "sceneName": "Brasilia_Terrain"
+    },
+    {
+      "name": "Canberra",
+      "country": "Australia",
+      "locationType": "Capital",
+      "latitude": -35.2809,
+      "longitude": 149.1300,
+      "sceneName": "Canberra_Terrain"
+    }
+  ]
+}

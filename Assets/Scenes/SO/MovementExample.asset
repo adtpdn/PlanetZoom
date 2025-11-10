@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93dcc265e5dc24eb4b096271fc82e11c, type: 3}
+  m_Name: MovementExample
+  m_EditorClassIdentifier: Assembly-CSharp::MoveTransformEvent
+  Duration: 1
+  TargetToMove: 0
+  CustomTarget: {fileID: 0}
+  StartPosition: {x: 0, y: 0, z: 0}
+  StartRotation: {x: 0, y: 0, z: 0}
+  EndPosition: {x: 0, y: 0, z: 0}
+  EndRotation: {x: 0, y: 0, z: 0}
+  UseEasing: 1
+  UseSlerpPosition: 0
+  SlerpCenter: {fileID: 0}
